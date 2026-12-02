@@ -1,0 +1,275 @@
+2026-12-02 12:07:47,715 | INFO | INICIO DE SESIÓN | simulación
+2026-12-02 12:07:47,715 | INFO | INICIO CASO 01 · Alta de cliente válido
+2026-12-02 12:07:47,716 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,717 | INFO | VERIFICADO 01 · Alta de cliente válido
+2026-12-02 12:07:47,717 | INFO | FIN CASO 01
+2026-12-02 12:07:47,718 | INFO | INICIO CASO 02 · Correo inválido y posterior corrección
+2026-12-02 12:07:47,718 | ERROR | ERROR EN registrar_cliente
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 64, in registrar_cliente
+    return self._agregar(self._clientes, Cliente(identificador, nombre, correo))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in __init__
+  File "software_fj\modelos.py", line 65, in __post_init__
+    raise DatoInvalido("Escriba un correo con usuario y dominio.")
+software_fj.errores.DatoInvalido: Escriba un correo con usuario y dominio.
+2026-12-02 12:07:47,722 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,722 | INFO | VERIFICADO 02 · Correo inválido y posterior corrección
+2026-12-02 12:07:47,722 | INFO | FIN CASO 02
+2026-12-02 12:07:47,722 | INFO | INICIO CASO 03 · Código de cliente duplicado
+2026-12-02 12:07:47,722 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,722 | ERROR | ERROR EN registrar_cliente
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 64, in registrar_cliente
+    return self._agregar(self._clientes, Cliente(identificador, nombre, correo))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 58, in _agregar
+    raise RegistroDuplicado(f"El código {entidad.identificador} ya está registrado.")
+software_fj.errores.RegistroDuplicado: El código C1 ya está registrado.
+2026-12-02 12:07:47,723 | INFO | VERIFICADO 03 · Código de cliente duplicado
+2026-12-02 12:07:47,724 | INFO | FIN CASO 03
+2026-12-02 12:07:47,724 | INFO | INICIO CASO 04 · Aforo cero y alta corregida
+2026-12-02 12:07:47,724 | ERROR | ERROR EN crear_servicio
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 71, in crear_servicio
+    return self._agregar(self._servicios, clase(identificador, tarifa, limite))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in __init__
+  File "software_fj\modelos.py", line 82, in __post_init__
+    object.__setattr__(self, "limite", self.validar_limite(self.limite))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 118, in validar_limite
+    return entero(valor, "Aforo", 1, 500)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 18, in entero
+    raise DatoInvalido(f"{campo} debe estar entre {minimo} y {maximo}.")
+software_fj.errores.DatoInvalido: Aforo debe estar entre 1 y 500.
+2026-12-02 12:07:47,726 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,726 | INFO | VERIFICADO 04 · Aforo cero y alta corregida
+2026-12-02 12:07:47,726 | INFO | FIN CASO 04
+2026-12-02 12:07:47,726 | INFO | INICIO CASO 05 · Tarifa no numérica y excepción encadenada
+2026-12-02 12:07:47,727 | ERROR | ERROR EN crear_servicio
+Traceback (most recent call last):
+  File "software_fj\modelos.py", line 24, in decimal_valido
+    numero = Decimal(str(valor))
+             ^^^^^^^^^^^^^^^^^^^
+decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 71, in crear_servicio
+    return self._agregar(self._servicios, clase(identificador, tarifa, limite))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in __init__
+  File "software_fj\modelos.py", line 80, in __post_init__
+    tarifa = decimal_valido(self.tarifa, "Tarifa por hora", Decimal("0.01"), 100000000)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 26, in decimal_valido
+    raise CalculoInvalido(f"{campo} debe ser numérico.") from causa
+software_fj.errores.CalculoInvalido: Tarifa por hora debe ser numérico.
+2026-12-02 12:07:47,730 | INFO | VERIFICADO 05 · Tarifa no numérica y excepción encadenada
+2026-12-02 12:07:47,730 | INFO | FIN CASO 05
+2026-12-02 12:07:47,730 | INFO | INICIO CASO 06 · Reserva de sala hasta procesamiento
+2026-12-02 12:07:47,730 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,730 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,731 | INFO | OK reservar | R1
+2026-12-02 12:07:47,731 | INFO | OK confirmar | R1
+2026-12-02 12:07:47,731 | INFO | OK procesar | R1
+2026-12-02 12:07:47,731 | INFO | VERIFICADO 06 · Reserva de sala hasta procesamiento
+2026-12-02 12:07:47,731 | INFO | FIN CASO 06
+2026-12-02 12:07:47,731 | INFO | INICIO CASO 07 · Alquiler con tres equipos, descuento e impuesto
+2026-12-02 12:07:47,731 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,731 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,731 | INFO | OK cotizar | 24000.00
+2026-12-02 12:07:47,732 | INFO | OK reservar | R1
+2026-12-02 12:07:47,732 | INFO | OK confirmar | R1
+2026-12-02 12:07:47,732 | INFO | OK procesar | R1
+2026-12-02 12:07:47,732 | INFO | VERIFICADO 07 · Alquiler con tres equipos, descuento e impuesto
+2026-12-02 12:07:47,732 | INFO | FIN CASO 07
+2026-12-02 12:07:47,732 | INFO | INICIO CASO 08 · Asesoría con media hora de preparación
+2026-12-02 12:07:47,733 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,733 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,733 | INFO | OK reservar | R1
+2026-12-02 12:07:47,733 | INFO | OK confirmar | R1
+2026-12-02 12:07:47,733 | INFO | OK procesar | R1
+2026-12-02 12:07:47,733 | INFO | VERIFICADO 08 · Asesoría con media hora de preparación
+2026-12-02 12:07:47,734 | INFO | FIN CASO 08
+2026-12-02 12:07:47,734 | INFO | INICIO CASO 09 · Recurso ocupado y liberación por cancelación
+2026-12-02 12:07:47,734 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,735 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,735 | INFO | OK reservar | R1
+2026-12-02 12:07:47,735 | ERROR | ERROR EN reservar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 85, in reservar
+    raise ServicioNoDisponible(f"El servicio {recurso.identificador} tiene una reserva activa.")
+software_fj.errores.ServicioNoDisponible: El servicio S1 tiene una reserva activa.
+2026-12-02 12:07:47,736 | INFO | OK confirmar | R1
+2026-12-02 12:07:47,736 | ERROR | ERROR EN reservar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 85, in reservar
+    raise ServicioNoDisponible(f"El servicio {recurso.identificador} tiene una reserva activa.")
+software_fj.errores.ServicioNoDisponible: El servicio S1 tiene una reserva activa.
+2026-12-02 12:07:47,737 | INFO | OK cancelar | R1
+2026-12-02 12:07:47,737 | INFO | OK reservar | R2
+2026-12-02 12:07:47,737 | INFO | VERIFICADO 09 · Recurso ocupado y liberación por cancelación
+2026-12-02 12:07:47,737 | INFO | FIN CASO 09
+2026-12-02 12:07:47,738 | INFO | INICIO CASO 10 · Exceso de aforo y reserva al límite
+2026-12-02 12:07:47,738 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,738 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,738 | ERROR | ERROR EN reservar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 86, in reservar
+    reserva = Reserva(identificador, persona, recurso, horas, cantidad, descuento, impuesto)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 10, in __init__
+  File "software_fj\modelos.py", line 178, in __post_init__
+    horas, cantidad = self.servicio.validar_uso(self.horas, self.cantidad)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 121, in validar_uso
+    return entero(horas, "Horas de sala", 1, 24), entero(cantidad, "Asistentes", 1, self.limite)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 18, in entero
+    raise DatoInvalido(f"{campo} debe estar entre {minimo} y {maximo}.")
+software_fj.errores.DatoInvalido: Asistentes debe estar entre 1 y 10.
+2026-12-02 12:07:47,740 | INFO | OK reservar | R1
+2026-12-02 12:07:47,740 | INFO | VERIFICADO 10 · Exceso de aforo y reserva al límite
+2026-12-02 12:07:47,740 | INFO | FIN CASO 10
+2026-12-02 12:07:47,740 | INFO | INICIO CASO 11 · Reserva sin duración
+2026-12-02 12:07:47,740 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,740 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,740 | ERROR | ERROR EN reservar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 86, in reservar
+    reserva = Reserva(identificador, persona, recurso, horas, cantidad, descuento, impuesto)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 10, in __init__
+  File "software_fj\modelos.py", line 178, in __post_init__
+    horas, cantidad = self.servicio.validar_uso(self.horas, self.cantidad)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 121, in validar_uso
+    return entero(horas, "Horas de sala", 1, 24), entero(cantidad, "Asistentes", 1, self.limite)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 15, in entero
+    raise DatoInvalido(f"{campo} debe ser un entero entre {minimo} y {maximo}.")
+software_fj.errores.DatoInvalido: Horas de sala debe ser un entero entre 1 y 24.
+2026-12-02 12:07:47,743 | INFO | VERIFICADO 11 · Reserva sin duración
+2026-12-02 12:07:47,743 | INFO | FIN CASO 11
+2026-12-02 12:07:47,743 | INFO | INICIO CASO 12 · Reserva con cliente inexistente
+2026-12-02 12:07:47,743 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,743 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,743 | ERROR | ERROR EN reservar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 81, in reservar
+    persona = self._buscar(self._clientes, cliente, "Cliente")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 53, in _buscar
+    raise RegistroInexistente(f"{tipo} {clave} no existe.")
+software_fj.errores.RegistroInexistente: Cliente C9 no existe.
+2026-12-02 12:07:47,745 | INFO | VERIFICADO 12 · Reserva con cliente inexistente
+2026-12-02 12:07:47,745 | INFO | FIN CASO 12
+2026-12-02 12:07:47,745 | INFO | INICIO CASO 13 · Descuento incoherente y valor límite
+2026-12-02 12:07:47,745 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,745 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,746 | ERROR | ERROR EN reservar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 86, in reservar
+    reserva = Reserva(identificador, persona, recurso, horas, cantidad, descuento, impuesto)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 10, in __init__
+  File "software_fj\modelos.py", line 181, in __post_init__
+    total = self.servicio.calcular_costo(horas, cantidad, descuento=self.descuento, impuesto=self.impuesto)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 110, in calcular_costo
+    rebaja = decimal_valido(descuento, "Descuento (%)", 0, 100)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\modelos.py", line 28, in decimal_valido
+    raise CalculoInvalido(f"{campo} debe estar entre {minimo} y {maximo}.")
+software_fj.errores.CalculoInvalido: Descuento (%) debe estar entre 0 y 100.
+2026-12-02 12:07:47,748 | INFO | OK cotizar | 0.00
+2026-12-02 12:07:47,748 | INFO | VERIFICADO 13 · Descuento incoherente y valor límite
+2026-12-02 12:07:47,748 | INFO | FIN CASO 13
+2026-12-02 12:07:47,748 | INFO | INICIO CASO 14 · Procesamiento prematuro y confirmación tras cancelar
+2026-12-02 12:07:47,748 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,749 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,749 | INFO | OK reservar | R1
+2026-12-02 12:07:47,749 | ERROR | ERROR EN procesar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 104, in procesar
+    reserva.procesar()
+  File "software_fj\modelos.py", line 205, in procesar
+    self._cambiar(Estado.PROCESADA, (Estado.CONFIRMADA,))
+  File "software_fj\modelos.py", line 195, in _cambiar
+    raise EstadoInvalido(f"La reserva {self.identificador} no puede pasar de {self.estado.value} a {destino.value}.")
+software_fj.errores.EstadoInvalido: La reserva R1 no puede pasar de pendiente a procesada.
+2026-12-02 12:07:47,751 | INFO | OK cancelar | R1
+2026-12-02 12:07:47,751 | ERROR | ERROR EN confirmar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 92, in confirmar
+    reserva.confirmar()
+  File "software_fj\modelos.py", line 199, in confirmar
+    self._cambiar(Estado.CONFIRMADA, (Estado.PENDIENTE,))
+  File "software_fj\modelos.py", line 195, in _cambiar
+    raise EstadoInvalido(f"La reserva {self.identificador} no puede pasar de {self.estado.value} a {destino.value}.")
+software_fj.errores.EstadoInvalido: La reserva R1 no puede pasar de cancelada a confirmada.
+2026-12-02 12:07:47,752 | INFO | VERIFICADO 14 · Procesamiento prematuro y confirmación tras cancelar
+2026-12-02 12:07:47,753 | INFO | FIN CASO 14
+2026-12-02 12:07:47,753 | INFO | INICIO CASO 15 · Nueva reserva después de un servicio procesado
+2026-12-02 12:07:47,753 | INFO | OK registrar_cliente | C1
+2026-12-02 12:07:47,753 | INFO | OK crear_servicio | S1
+2026-12-02 12:07:47,753 | INFO | OK reservar | R1
+2026-12-02 12:07:47,753 | INFO | OK confirmar | R1
+2026-12-02 12:07:47,753 | INFO | OK procesar | R1
+2026-12-02 12:07:47,754 | ERROR | ERROR EN cancelar
+Traceback (most recent call last):
+  File "software_fj\gestion.py", line 18, in ejecutar
+    resultado = metodo(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "software_fj\gestion.py", line 98, in cancelar
+    reserva.cancelar()
+  File "software_fj\modelos.py", line 202, in cancelar
+    self._cambiar(Estado.CANCELADA, (Estado.PENDIENTE, Estado.CONFIRMADA))
+  File "software_fj\modelos.py", line 195, in _cambiar
+    raise EstadoInvalido(f"La reserva {self.identificador} no puede pasar de {self.estado.value} a {destino.value}.")
+software_fj.errores.EstadoInvalido: La reserva R1 no puede pasar de procesada a cancelada.
+2026-12-02 12:07:47,755 | INFO | OK reservar | R2
+2026-12-02 12:07:47,756 | INFO | VERIFICADO 15 · Nueva reserva después de un servicio procesado
+2026-12-02 12:07:47,756 | INFO | FIN CASO 15
+2026-12-02 12:07:47,756 | INFO | 15/15 escenarios verificados.
+2026-12-02 12:07:47,756 | INFO | FIN DE SESIÓN
